@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Komunitas Kita</title>
+
+<style>
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f4f7fc;
+  color: #20334c;
+  line-height: 1.6;
+}
+
+.highlight {
+    color: #20334c;
+    font-size: 25px;       /* ukuran font teks "Komunitas Baca Kampus" */
+}
+
+/* NAVBAR */
+header {
+  background: #ffffff;
+  padding: 10px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+}
+
+.logo {
+    display: flex;
+    align-items: center;   /* sejajarkan secara vertikal di tengah logo */
+    gap: 5px;             /* jarak antara logo dan teks */
+    text-decoration: none;
+    font-size: 25px;
+}
+
+
+nav a {
+  text-decoration: none;
+  color: #526b84;
+  margin-left: 24px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #20334c;
+}
+
+/* HERO */
+.hero {
+  margin: 35px auto;
+  width: 86%;
+  padding: 65px 50px;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #104d85, #1685e5);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero h1 {
+  font-size: 40px;
+  max-width: 550px;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  max-width: 550px;
+  color: #e2efff;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  background: white;
+  color: #165a9d;
+  padding: 12px 24px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px #092f5540;
+}
+
+/* SECTION */
+section {
+  width: 86%;
+  margin: 65px auto;
+}
+
+.section-title {
+  margin-bottom: 25px;
+}
+
+.section-title h2 {
+  color: #165a9d;
+  font-size: 28px;
+}
+
+.section-title p {
+  color: #718096;
+}
+
+/* ACTIVITY CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px #20334c0d;
+  border: 1px solid #e8eef5;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 25px #20334c18;
+}
+
+.card .icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  color: #165a9d;
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: #718096;
+  font-size: 14px;
+}
+
+/* REGISTRATION TIMELINE */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.step {
+  background: #e7f2ff;
+  border-radius: 13px;
+  padding: 22px;
+}
+
+.number {
+  background: #165a9d;
+  color: white;
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+/* SEARCH */
+.search {
+  width: 100%;
+  max-width: 400px;
+  padding: 13px 16px;
+  border: 1px solid #cbd8e6;
+  border-radius: 9px;
+  margin-bottom: 18px;
+  outline: none;
+  font-size: 15px;
+}
+
+.search:focus {
+  border-color: #1685e5;
+  box-shadow: 0 0 0 3px #1685e522;
+}
+
+/* TABLE */
+.table-container {
+  overflow-x: auto;
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px #20334c0d;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 500px;
+}
+
+th, td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #e7edf4;
+}
+
+th {
+  background: #165a9d;
+  color: white;
+}
+
+tbody tr:nth-child(even) {
+  background: #f4f8fd;
+}
+
+tbody tr:hover {
+  background: #e7f2ff;
+}
+
+.status {
+  background: #d8f8e5;
+  color: #167344;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+  background: #102f50;
+  color: white;
+  padding: 30px 5%;
+  margin-top: 70px;
+}
+
+
+footer p {
+    margin-top:12px;
+    color: #c5d8eb;
+    font-size: 14px;
+    display: block;
+    
+}
+
+.footer-social {
+    border-radius: 16px;
+    height: 48px;
+    display: flex;
+    gap: 16px;
+    margin: 28px auto 0;
+    max-width: 1280px;
+}
+.copyright{
+    margin-top:35px;
+    padding-top:18px;
+    border-top:1px solid rgba(255,255,255,.1);
+    text-align:center;
+    font-size:12px;color:#ffffff}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  nav a {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  nav a:hover {
+    color: #1e3a8a;
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px)
+  }
+
+  nav a.active {
+  color: #1e3a8a;
+  transform: translateY(-2px);
+  }
+
+  .hero {
+    padding: 40px 25px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .cards, .steps {
+    grid-template-columns: 1fr;
+  }
+
+  section, .hero {
+    width: 92%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <div class="logo">
+    <img src="Komunitas_Baca_Kampus.png"  width="70" height="70" alt="Logo Komunitas Baca Kampus" class="brand-mark" />
+        <span class="highlight"><strong>Komunitas Baca Kampus</strong></span>
+  </div>
+
+  <nav>
+    <a href="#beranda" class="active">Beranda</a>
+    <a href="#kegiatan" class="active">Kegiatan</a>
+    <a href="#pendaftaran" class="active">Pendaftaran</a>
+    <a href="#jadwal" class="active">Jadwal</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="beranda">
+  <h1>Belajar, Berbagi, dan Berkembang Bersama.</h1>
+
+  <p>
+    Selamat datang di komunitas kami.
+    Tempat berkumpul, berdiskusi, berbagi ilmu,
+    dan mengembangkan kreativitas bersama.
+  </p>
+
+  <a href="#kegiatan" class="btn">Jelajahi Kegiatan →</a>
+</div>
+
+<!-- KEGIATAN -->
+<section id="kegiatan">
+  <div class="section-title">
+    <h2>Jenis Kegiatan</h2>
+    <p>Berbagai kegiatan menarik yang dapat kamu ikuti.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">📚</div>
+      <h3>Diskusi Buku</h3>
+      <p>Bertukar pikiran dan membahas
+      berbagai buku bersama anggota.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">💻</div>
+      <h3>Literasi Digital</h3>
+      <p>Meningkatkan pengetahuan dan
+      kemampuan dalam teknologi digital.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📝</div>
+      <h3>Berbagi Bacaan</h3>
+      <p>Membagikan ringkasan dan
+      wawasan dari buku yang dibaca.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PENDAFTARAN -->
+<section id="pendaftaran">
+  <div class="section-title">
+    <h2>Alur Pendaftaran</h2>
+    <p>Ikuti tiga langkah mudah untuk mengikuti kegiatan.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="number">1</div>
+      <h3>Baca Jadwal</h3>
+      <p>Periksa informasi kegiatan yang tersedia.</p>
+    </div>
+
+    <div class="step">
+      <div class="number">2</div>
+      <h3>Hubungi Panitia</h3>
+      <p>Konfirmasikan keikutsertaan kepada panitia.</p>
+    </div>
+
+    <div class="step">
+      <div class="number">3</div>
+      <h3>Hadiri Kegiatan</h3>
+      <p>Datang sesuai waktu dan lokasi kegiatan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- JADWAL -->
+<section id="jadwal">
+  <div class="section-title">
+    <h2>Jadwal Kegiatan</h2>
+    <p>Informasi waktu dan lokasi kegiatan komunitas.</p>
+  </div>
+
+  <input
+    type="text"
+    id="searchInput"
+    class="search"
+    placeholder="🔍 Cari hari atau kegiatan..."
+    onkeyup="cariJadwal()"
+  >
+
+  <div class="table-container">
+    <table id="scheduleTable">
+      <thead>
+        <tr>
+          <th>Hari</th>
+          <th>Kegiatan</th>
+          <th>Lokasi</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Senin</td>
+          <td>Literasi Digital</td>
+          <td>Ruang A</td>
+          <td><span class="status">Tersedia</span></td>
+        </tr>
+
+        <tr>
+          <td>Jumat</td>
+          <td>Diskusi Buku</td>
+          <td>Ruang B</td>
+          <td><span class="status">Tersedia</span></td>
+        </tr>
+
+        <tr>
+          <td>Sabtu</td>
+          <td>Berbagi Ringkasan</td>
+          <td>Ruang C</td>
+          <td><span class="status">Tersedia</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="margin-top:12px;color:#718096;font-size:13px;">
+    * Jadwal di atas merupakan contoh fiktif.
+  </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div 
+        <a class="logo" href="#beranda">
+          <img src="Komunitas_Baca_Kampus.png"  width="70" height="70" alt="Logo Komunitas Baca Kampus" class="brand-mark" />
+          <span><strong>Komunitas Baca Kampus</strong></span></a> 
+          <p>Belajar Bersama, Bertumbuh Bersama.</p>
+    </div>
+    <div class="container copyright">© 2026 Komunitas Baca Kampus. All Rights Reserved.</div>
+    <nav class="footer-social" aria-label="Media sosial" data-v-f7038feb=""><!--[-->
+        <a class="" href="https://www.tiktok.com/@allchrs_star" target="_blank" rel="noopener" aria-label="TikTok" data-v-f7038feb="">
+            <img src="https://id-kk-web.oss-ap-southeast-5.aliyuncs.com/public/website/TikTok.png" alt="" width="28" height="28" loading="lazy" decoding="async"></a>
+        <a class="" href="https://www.instagram.com/romroma_allchrs/" target="_blank" rel="noopener" aria-label="Instagram" data-v-f7038feb="">
+                <img src="https://id-kk-web.oss-ap-southeast-5.aliyuncs.com/public/website/Instagram.png" alt="" width="28" height="28" loading="lazy" decoding="async"></a>
+        <a class="" href="https://www.youtube.com/@rianromroma-xv3zt" target="_blank" rel="noopener" aria-label="YouTube" data-v-f7038feb="">
+            <img src="https://id-kk-web.oss-ap-southeast-5.aliyuncs.com/public/website/youtube.png" alt="" width="28" height="28" loading="lazy" decoding="async" data-v-f7038feb=""></a>
+</footer>
+
+<script>
+function cariJadwal() {
+  let input = document
+    .getElementById("searchInput")
+    .value.toLowerCase();
+
+  let rows = document
+    .getElementById("scheduleTable")
+    .getElementsByTagName("tbody")[0]
+    .getElementsByTagName("tr");
+
+  for (let i = 0; i < rows.length; i++) {
+    let text = rows[i].textContent.toLowerCase();
+
+    rows[i].style.display =
+      text.includes(input) ? "" : "none";
+  }
+}
+</script>
+
+</body>
+</html>
